@@ -97,6 +97,14 @@ export function Projects({
                       onClick={() => select(p)}
                     >
                       <Emblem project={p} />
+                      {p.id === "leaguesim" && (
+                        <svg className="pitch" viewBox="0 0 180 112" aria-hidden="true">
+                          <rect x="2" y="2" width="176" height="108" rx="3" />
+                          <path d="M90 2V110M2 24H31V88H2M178 24H149V88H178M2 42H12V70H2M178 42H168V70H178" />
+                          <circle cx="90" cy="56" r="17" />
+                          <circle cx="90" cy="56" r="2" fill="currentColor" />
+                        </svg>
+                      )}
                       <div>
                         {p.title}
                         <small>{p.label}</small>

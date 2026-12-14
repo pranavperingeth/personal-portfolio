@@ -13,6 +13,16 @@ const github = "https://github.com/pranavperingeth/";
 
 export const projects: Project[] = [
   {
+    id: "leaguesim",
+    title: "LeagueSim",
+    label: "Flask · SQLite",
+    color: "#bcf96b",
+    description:
+      "Run an eFootball league with friends. Share a join code, manage fixtures and watch the standings change as you enter scores or scan match screenshots.",
+    url: github + "football-league-simulator",
+    demo: "https://leaguesim.pythonanywhere.com/",
+  },
+  {
     id: "resume2portfolio",
     title: "Resume2Portfolio",
     label: "Gemini · React",

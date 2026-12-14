@@ -9,6 +9,27 @@ const chain = "M7 40L22 16L42 45L57 19";
 
 function SymbolArt({ id }: { id: string }) {
   switch (id) {
+    case "leaguesim":
+      return (
+        <>
+          <path d="M32 4L56 12V29Q56 48 32 60Q8 48 8 29V12Z" fill="#20383a" />
+          <path d="M22 47L32 53L42 47" strokeWidth="2.5" />
+          <g className="football">
+            <g className="football-panels" stroke="#17153c" strokeWidth="1.6">
+              <circle cx="32" cy="29" r="16" fill="#f6fff0" />
+              <path d="M32 22L39 27L36 35H28L25 27Z" fill="#17153c" />
+              {[0, 72, 144, 216, 288].map((angle) => (
+                <path
+                  key={angle}
+                  transform={`rotate(${angle} 32 29)`}
+                  d="M32 22V17M27 14L32 17L37 14Q32 12 27 14Z"
+                  fill="#17153c"
+                />
+              ))}
+            </g>
+          </g>
+        </>
+      );
     case "resume2portfolio":
       return (
         <>
