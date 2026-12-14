@@ -1,0 +1,376 @@
+#projects article {
+  width: min(52vw, 820px);
+}
+.nodes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.nodes button,
+.work-panel {
+  --wash: color-mix(in srgb, var(--ink) 12%, transparent);
+  --rim: color-mix(in srgb, var(--ink) 28%, transparent);
+  background:
+    radial-gradient(ellipse at left, var(--wash), transparent 75%), #17153cf5;
+  border: 1px solid var(--rim);
+}
+.nodes button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(14px, 1.35vw, 24px);
+  min-height: 92px;
+  border-radius: 18px;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 14px;
+  font:
+    650 clamp(17px, 1.35vw, 22px)/1.15 "Bricolage Grotesque",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.035em;
+  transition:
+    transform 0.36s cubic-bezier(0.2, 0.85, 0.3, 1.5),
+    border-color 0.3s;
+}
+.nodes button:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    var(--wash),
+    transparent 75%
+  );
+  transform: translateX(-110%);
+  z-index: -1;
+}
+.nodes button:is(:hover, :focus-visible) {
+  border-color: var(--ink);
+  color: white;
+  transform: translateY(-4px);
+}
+.nodes button:is(:hover, :focus-visible):before {
+  transform: translateX(110%);
+  transition: transform 0.8s;
+}
+.nodes small {
+  display: block;
+  margin-top: 7px;
+  font-size: 11px;
+  color: #c4c5e0;
+}
+.nodes button > .lucide {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  width: 15px;
+  color: var(--ink);
+  transition: 0.3s;
+}
+.nodes button:is(:hover, :focus-visible) > .lucide {
+  transform: translate(2px, -2px);
+}
+.emblem {
+  flex: none;
+  width: clamp(38px, 3.4vw, 56px);
+  overflow: visible;
+  color: var(--ink);
+  filter: drop-shadow(0 0 9px var(--rim));
+  transition: transform 0.45s;
+}
+.nodes button:is(:hover, :focus-visible) .emblem {
+  transform: scale(1.12);
+}
+.emblem .white {
+  stroke: #f6f5ff;
+}
+.work-panel {
+  padding: 0 30px 32px;
+  overflow-x: hidden;
+  max-height: 88svh;
+}
+.work-panel .close {
+  z-index: 2;
+  color: white;
+  background: #151337bd;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+}
+.work-panel .eyebrow,
+.demo {
+  color: var(--ink);
+}
+.work-panel h3 {
+  margin: 14px 0 18px;
+  font-size: clamp(27px, 6.8vw, 40px);
+  letter-spacing: -0.045em;
+}
+#projects .work-panel p {
+  font-size: 17px;
+  margin-bottom: 24px;
+}
+.work-panel .primary {
+  background: var(--ink);
+  gap: 8px;
+  font-size: 15px;
+  padding: 13px 17px;
+}
+.demo {
+  margin: 16px 0 0 14px;
+  font-size: 14px;
+}
+.showcase {
+  margin: 0 -30px 26px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 480/180;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at center, var(--wash), transparent 63%), #100f30;
+  border-bottom: 1px solid var(--rim);
+}
+.circuits {
+  position: absolute;
+  width: 100%;
+}
+.showcase .emblem {
+  width: 17%;
+  filter: drop-shadow(0 0 10px var(--rim));
+}
+.emblem *,
+.circuits * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper {
+    animation: paper 3s ease-in-out infinite;
+  }
+  .window {
+    animation: publish 3s ease-in-out infinite;
+  }
+  .draw {
+    animation: draw 2.7s ease-in-out infinite;
+  }
+  .runner {
+    animation: solve 2.7s ease-in-out infinite;
+  }
+  .signal,
+  .ping {
+    animation: ping 2.4s ease-out infinite;
+  }
+  .bolt {
+    animation: charge 1.8s ease-in-out infinite;
+  }
+  .prompt {
+    animation: command 1.5s ease-in-out infinite;
+  }
+  .blink {
+    animation: blink 0.85s steps(2, end) infinite;
+  }
+  .reel {
+    animation: spin 9s linear infinite;
+  }
+  .clamp {
+    animation: command 1.4s ease-in-out infinite;
+  }
+  .reverse {
+    animation-direction: reverse;
+  }
+  .clamp.reverse {
+    animation-name: mirror;
+  }
+  .packet {
+    stroke-dasharray: 0.13 0.87;
+    stroke-width: 2;
+    animation: packet 2.5s linear infinite;
+  }
+  .nodes button:not(:hover):not(:focus-visible) .emblem * {
+    animation: none;
+  }
+}
+@keyframes paper {
+  40%,
+  65% {
+    transform: translate(-5px, -4px) rotate(-10deg);
+  }
+}
+@keyframes publish {
+  0%,
+  100% {
+    transform: translate(-6px, -6px) scale(0.8);
+  }
+  45%,
+  65% {
+    transform: translate(2px, 1px) scale(1.16);
+  }
+}
+@keyframes draw {
+  0% {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  75%,
+  100% {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes solve {
+  0% {
+    transform: translate(-58px, 36px);
+  }
+  14% {
+    transform: translate(-41px, 36px);
+  }
+  24% {
+    transform: translate(-41px, 24px);
+  }
+  34% {
+    transform: translate(-29px, 24px);
+  }
+  44% {
+    transform: translate(-29px, 12px);
+  }
+  54% {
+    transform: translate(-17px, 12px);
+  }
+  64% {
+    transform: translate(-17px, 0);
+  }
+  75%,
+  100% {
+    transform: translate(0);
+  }
+}
+@keyframes ping {
+  0%,
+  50%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.42);
+    fill: white;
+  }
+}
+@keyframes charge {
+  45% {
+    transform: scale(1.2) rotate(-9deg);
+    fill: white;
+  }
+}
+@keyframes command {
+  50% {
+    transform: translateX(5px);
+  }
+}
+@keyframes mirror {
+  50% {
+    transform: translateX(-5px);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes packet {
+  from {
+    stroke-dashoffset: 0.13;
+  }
+  to {
+    stroke-dashoffset: -0.87;
+  }
+}
+@media (max-width: 1150px) {
+  #projects article {
+    width: 60vw;
+  }
+  .nodes button {
+    padding: 12px;
+    gap: 10px;
+    font-size: 16px;
+  }
+  .nodes button > .lucide {
+    width: 12px;
+    right: 8px;
+    top: 5px;
+  }
+}
+@media (max-width: 900px) {
+  #projects article {
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .nodes {
+    gap: 9px;
+  }
+  .nodes button {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 108px;
+    gap: 8px;
+    font-size: clamp(13px, 3.72vw, 17px);
+    padding: 11px 9px;
+  }
+  .nodes button > .lucide {
+    right: 12px;
+    top: 10px;
+    width: 16px;
+  }
+  .nodes small {
+    font-size: clamp(9px, 2.4vw, 11px);
+    margin-top: 5px;
+  }
+  .emblem {
+    width: 34px;
+  }
+  .work-panel {
+    padding: 0 20px 24px;
+  }
+  .showcase {
+    margin: 0 -20px 20px;
+    aspect-ratio: 2.2;
+  }
+  .work-panel .close {
+    top: 10px;
+    right: 10px;
+  }
+  .work-panel .primary {
+    font-size: 13px;
+    padding: 11px;
+  }
+  .demo {
+    margin-left: 9px;
+    font-size: 13px;
+  }
+}
+
+/* The petals rotate around the SVG center, independently of the spinning group. */
+.circuits g[transform], .emblem path[transform] {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+@media (min-width: 901px) {
+  #projects:not(#home) article {
+    width: min(50vw, 820px);
+  }
+}
+@media (min-width: 601px) and (max-width: 1100px) {
+  #projects:not(#home) article {
+    width: min(92vw, 620px);
+  }
+}
