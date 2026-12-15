@@ -226,6 +226,11 @@ export function Contact() {
           ME
         </text>
       </svg>
+      <p className="contact-offer">
+        Want a website like DrivSchoolWeb for your business? I build custom,
+        responsive websites at affordable rates. Tell me what you have in mind
+        and your budget — let’s bring it to life.
+      </p>
       <div className="actions">
         <a href={"mailto:" + address}>{address}</a>
         <button

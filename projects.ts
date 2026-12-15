@@ -6,12 +6,24 @@ export type Project = {
   label: string;
   contribution?: boolean;
   demo?: string;
+  preview?: string;
   color?: string;
 };
 
 const github = "https://github.com/pranavperingeth/";
 
 export const projects: Project[] = [
+  {
+    id: "drivschoolweb",
+    title: "DrivSchoolWeb",
+    label: "React · Three.js · GSAP",
+    color: "#ffd34d",
+    description:
+      "An interactive driving school website with a 3D driving scene, course information and enquiry links. A demo of the custom websites I can build for local businesses.",
+    url: github + "DrivingScoolWeb",
+    demo: "https://pranavperingeth.github.io/DrivingScoolWeb/",
+    preview: "https://pranavperingeth.github.io/DrivingScoolWeb/",
+  },
   {
     id: "leaguesim",
     title: "LeagueSim",

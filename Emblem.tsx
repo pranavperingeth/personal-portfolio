@@ -9,6 +9,15 @@ const chain = "M7 40L22 16L42 45L57 19";
 
 function SymbolArt({ id }: { id: string }) {
   switch (id) {
+    case "drivschoolweb":
+      return (
+        <>
+          <path d="M12 34L18 19H46L52 34" />
+          <rect x="8" y="32" width="48" height="19" rx="6" fill="#383225" />
+          <path d="M16 51V56M48 51V56M17 40H22M42 40H47M29 40H35" />
+          <path className="white" d="M29 22V29H36" />
+        </>
+      );
     case "leaguesim":
       return (
         <>
@@ -176,6 +185,21 @@ export function Emblem({ project }: { project: Project }) {
 }
 
 export function Showcase({ project }: { project: Project }) {
+  if (project.preview) {
+    return (
+      <div className="website-preview">
+        <iframe
+          src={project.preview}
+          title={`${project.title} live website preview`}
+          loading="lazy"
+          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+        />
+        <a href={project.preview} target="_blank" rel="noopener noreferrer">
+          Open full website ↗
+        </a>
+      </div>
+    );
+  }
   return (
     <div className="showcase" aria-hidden="true">
       <svg
